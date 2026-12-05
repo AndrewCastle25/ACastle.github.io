@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me - AllAboutMe.com</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <a href="index.html" class="bolded">AllAboutMe.com</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav gap-2 align-items-center">
+          <li class="nav-item"><a class="nav-link-custom" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link-custom" href="personal.html" aria-current="page">About Me</a></li>
+          <li class="nav-item"><a class="nav-link-custom" href="contact.html">Contacts</a></li>
+          <li class="nav-item">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleTheme()" id="themeBtn">
+              Dark Mode
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="base" style="padding: 60px 20px;">
+    <div class="container">
+      <h1>My Story!</h1>
+    </div>
+  </section>
+
+  <main id="main-content" class="container my-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <article class="card-custom">
+          <h2>Who am I?</h2>
+          <p id="bioText">
+            Hi! I'm Andrew Castle. I am 2nd year MIS student at Kansas State University. 
+          </p>
+          <button type="button" class="btn btn-sm btn-outline-primary mb-4" onclick="toggleMoreBio()">Read Fun Fact</button>
+          <h3 class="h5 mt-2">Interests & Skills</h3>
+          <ul id="skillsList" class="list-group list-group-flush mb-3"></ul>
+          <div class="input-group mt-3">
+            <label for="newSkillInput" class="visually-hidden">Add a topic or skill</label>
+            <input type="text" id="newSkillInput" class="form-control" placeholder="Suggest a skill or hobby:">
+            <button class="btn btn-dark" type="button" onclick="addSkillToDOM()">Add Item</button>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4">
+        <aside class="card-custom" style="background-color: rgba(195, 207, 226, 0.25);">
+          <h2>Quick Snapshot</h2>
+          <p><span class="status-dot" aria-hidden="true"></span><strong>Status:</strong> Available for Projects</p>
+          <hr>
+          <p><strong>Focus Areas:</strong></p>
+          <ul>
+            <li>Business Analytics</li>
+            <li>Managing Projects</li>
+            <li>Working with Deadlines</li>
+          </ul>
+          <div class="text-center mt-4">
+            
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AllAboutMe.com. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark-theme");
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = document.body.classList.contains("dark-theme") ? "Light Mode" : "Dark Mode";
+    }
+
+    const profileJSON = `[
+      {"topic": "Technology"},
+      {"topic": "Games (Board or Video)"},
+      {"topic": "Music"}
+    ]`;
+
+    const parsedSkills = JSON.parse(profileJSON);
+    const skillsList = document.getElementById("skillsList");
+
+    parsedSkills.forEach(item => {
+      const li = document.createElement("li");
+      li.className = "list-group-item bg-transparent text-reset";
+      li.textContent = item.topic;
+      skillsList.appendChild(li);
+    });
+
+    function addSkillToDOM() {
+      const input = document.getElementById("newSkillInput");
+      const value = input.value.trim();
+      if (value !== "") {
+        const li = document.createElement("li");
+        li.className = "list-group-item bg-transparent text-reset fw-semibold";
+        li.textContent = value + " (Added by visitor)";
+        skillsList.appendChild(li);
+        input.value = "";
+      }
+    }
+
+    let expanded = false;
+    function toggleMoreBio() {
+      const bio = document.getElementById("bioText");
+      expanded = !expanded;
+      bio.textContent = expanded
+        ? "Hi! I'm Andrew Castle. Beyond that, I enjoy learning about technology and working with others"
+        : "Hi! I'm Andrew Castle. I am 2nd year MIS student at Kansas State University.";
+    }
+  </script>
+</body>
+</html>
